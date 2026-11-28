@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#14532d" />
+  <title>Orden de Aplicación — TERRANOVA GROUP</title>
+  <style>
+    :root {
+      --bg: #f3f5f2;
+      --card: #ffffff;
+      --text: #18221b;
+      --muted: #556358;
+      --border: #d5ddd6;
+      --primary: #166534;
+      --primary-dark: #14532d;
+      --primary-soft: #dcfce7;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 35, 20, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 110px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      opacity: 0.9;
+      margin: 2px 0 0;
+    }
+
+    .badge-count {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 12px 24px;
+    }
+
+    .config-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .config-banner.hidden { display: none; }
+
+    .config-banner label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .config-banner small {
+      display: block;
+      font-size: 11.5px;
+      color: #1e40af;
+      margin-top: 6px;
+    }
+
+    .seq-strip {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .seq-strip.hidden { display: none; }
+
+    .seq-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .seq-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .seq-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .seq-arrow {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid #edf1ee;
+      flex-wrap: wrap;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .order-tag {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .card-heading {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .card-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      border: 1px solid var(--border);
+      background: #f8faf8;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-mini:disabled { opacity: 0.4; cursor: default; }
+    .btn-mini.danger { color: var(--red); border-color: var(--red-border); background: var(--red-bg); }
+
+    .section-block {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed #e2e8e3;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .req-star { color: var(--red); margin-left: 3px; }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: -4px 0 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.12);
+    }
+
+    textarea { resize: vertical; min-height: 70px; }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      flex: 1 1 auto;
+      min-width: 92px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.12s ease;
+    }
+
+    .chip.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(22, 101, 52, 0.25);
+    }
+
+    .chip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chip-option {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.12s ease;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-red { background: var(--red); }
+    .dot-amber { background: #d97706; }
+    .dot-green { background: var(--green); }
+
+    .chip-option.selected-red {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .chip-option.selected-amber {
+      background: var(--amber-bg);
+      border-color: #d97706;
+      color: var(--amber);
+    }
+
+    .chip-option.selected-green {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .sub-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: #f7faf7;
+      border: 1.5px solid #d7e5da;
+      border-radius: 10px;
+    }
+
+    .sub-box.hidden { display: none; }
+
+    .alert-box {
+      margin-top: 10px;
+      padding: 12px 13px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .alert-box.danger {
+      background: var(--red-bg);
+      border: 1.5px solid var(--red);
+      color: var(--red);
+    }
+
+    .alert-box.hidden { display: none; }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .btn-remove-prod {
+      width: 42px;
+      height: 44px;
+      border: 1.5px solid var(--red-border);
+      background: var(--red-bg);
+      color: var(--red);
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-add-prod {
+      width: 100%;
+      padding: 11px;
+      border: 1.5px dashed var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-add-app {
+      width: 100%;
+      padding: 14px;
+      border: 2px dashed var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .preview-card {
+      background: #e5ddd5;
+      border: 1.5px solid #c9bfb5;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .preview-header {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #3f4a43;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .wa-bubble {
+      background: #dcf8c6;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #111b21;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .utility-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sticky-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .btn-wa {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 12px;
+      background: var(--wa);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-wa:active { background: var(--wa-dark); transform: scale(0.99); }
+
+    .error-highlight {
+      border-color: var(--red) !important;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15) !important;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #18221b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-row">
+      <div>
+        <h1 class="brand-title">TERRANOVA GROUP</h1>
+        <p class="brand-sub">Orden de Aplicación Fitosanitaria</p>
+      </div>
+      <div class="badge-count" id="headerCount">1 aplicación</div>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main class="container">
+    <!-- Bloque visible solo si WHATSAPP_DESTINO está vacío y no viene ?tel= en el link -->
+    <div class="config-banner" id="configBanner">
+      <label for="manualPhone">Número de WhatsApp de destino (modo prueba)</label>
+      <input type="tel" id="manualPhone" placeholder="Ej: 5493511234567 (sin +, espacios ni 15)" inputmode="numeric" />
+      <small>Cuando cargues tu número en <b>WHATSAPP_DESTINO</b> dentro del archivo (o pases el link con <b>?tel=549...</b> al final), este recuadro desaparece para tus clientes.</small>
+    </div>
+
+    <!-- Resumen de secuencia cuando hay varias aplicaciones -->
+    <div class="seq-strip hidden" id="seqStrip">
+      <div class="seq-title">Orden de ejecución cargado</div>
+      <div class="seq-pills" id="seqPills"></div>
+    </div>
+
+    <div id="appsContainer"></div>
+
+    <button type="button" class="btn-add-app" id="btnAddApp">
+      + Agregar otra aplicación (otro lote, dosis o cultivo)
+    </button>
+
+    <section class="preview-card">
+      <div class="preview-header">Vista previa del mensaje que llegará al chat</div>
+      <div class="wa-bubble" id="waPreview"></div>
+    </section>
+
+    <div class="utility-row">
+      <button type="button" class="btn-secondary" id="btnCopy">Copiar texto</button>
+      <button type="button" class="btn-secondary" id="btnReset">Limpiar / cargar otra</button>
+    </div>
+  </main>
+
+  <div class="sticky-footer">
+    <div class="footer-inner">
+      <button type="button" class="btn-wa" id="btnSendWa">
+        Finalizar y enviar por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN: Poné tu número de WhatsApp acá (ej: "5493511234567")
+    // Con código de país (549 para celulares de Argentina), sin +, sin 0 ni 15.
+    // También podés dejarlo vacío y pasar el link con ?tel=5493511234567
+    // =========================================================================
+    const WHATSAPP_DESTINO = "";
+
+    const CULTIVOS = ["Soja", "Maíz", "Sorgo", "Girasol", "Otro"];
+    const ORDENES_INDIVIDUALES = ["Única", "1° Primero", "2° Segunda", "3° Tercera", "4° Cuarta"];
+    const RECETA_OPCIONES = ["La adjunto ahora en el chat", "La envía el ingeniero", "Ya enviada"];
+
+    const ENJUAGUE_PREVIO = [
+      { id: "lavar", color: "red", label: "Sí, entrar con tanque lavado sí o sí" },
+      { id: "mismo", color: "amber", label: "Solo si venís de otro cultivo (del mismo, pasá derecho)" },
+      { id: "no", color: "green", label: "No hace falta lavar" }
+    ];
+
+    const COMPAT_PREVIA = [
+      "Solo si venís de Maíz",
+      "Solo si venís de Soja",
+      "Solo si venís de Sorgo",
+      "Solo si venís de Girasol",
+      "De ninguno, lavar siempre"
+    ];
+
+    const ENJUAGUE_POST = [
+      { id: "lavar", color: "red", label: "Sí, lavar al terminar (deja residuo crítico)" },
+      { id: "mismo", color: "amber", label: "Solo lavar si el próximo lote va a otro cultivo" },
+      { id: "no", color: "green", label: "No, podés seguir derecho al próximo lote" }
+    ];
+
+    const DESTINO_CHECK = [
+      { id: "Maíz", label: "Sí, va a Maíz" },
+      { id: "Soja", label: "Va a Soja" },
+      { id: "Sorgo", label: "Va a Sorgo" },
+      { id: "Girasol", label: "Va a Girasol" },
+      { id: "Otro", label: "Otro / No aplica" }
+    ];
+
+    function getUrlPhone() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("tel") || params.get("wa") || "";
+      return raw.replace(/\D/g, "");
+    }
+
+    const FIXED_PHONE = (WHATSAPP_DESTINO || "").replace(/\D/g, "") || getUrlPhone();
+
+    let nextId = 1;
+    let apps = [createApp("Única", "")];
+
+    function createApp(ordenLabel, campoDefault) {
+      return {
+        uid: nextId++,
+        orden: ordenLabel || "Única",
+        campo: campoDefault || "",
+        lotes: "",
+        tipo: "", // "Barbecho" | "Cultivo nacido"
+        cultivo: "",
+        cultivoOtro: "",
+        enjuaguePrevio: "",
+        compatPrevia: "",
+        productos: [
+          { nombre: "", dosis: "" },
+          { nombre: "", dosis: "" }
+        ],
+        caldo: "",
+        receta: "La adjunto ahora en el chat",
+        enjuaguePost: "",
+        destinoCheck: "",
+        obs: ""
+      };
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getCultivoDisplay(app) {
+      if (!app.cultivo) return "";
+      if (app.cultivo === "Otro") {
+        return app.cultivoOtro.trim() ? app.cultivoOtro.trim() : "Otro";
+      }
+      return app.cultivo;
+    }
+
+    function hasCropMismatch(app) {
+      if (!app.cultivo || !app.destinoCheck) return false;
+      if (app.cultivo === "Otro" || app.destinoCheck === "Otro") return false;
+      return app.cultivo !== app.destinoCheck;
+    }
+
+    function getOrderLabel(app, idx) {
+      if (apps.length > 1) {
+        const labels = ["1° Primero", "2° Segunda", "3° Tercera", "4° Cuarta"];
+        return labels[idx] || `${idx + 1}°`;
+      }
+      return app.orden || "Única";
+    }
+
+    function syncHeaderAndSequence() {
+      const headerCount = document.getElementById("headerCount");
+      headerCount.textContent = apps.length === 1 ? "1 aplicación" : `${apps.length} aplicaciones`;
+
+      const seqStrip = document.getElementById("seqStrip");
+      const seqPills = document.getElementById("seqPills");
+
+      if (apps.length > 1) {
+        seqStrip.classList.remove("hidden");
+        seqPills.innerHTML = apps.map((app, i) => {
+          const lote = app.lotes.trim() || `Lote ${i + 1}`;
+          const cult = getCultivoDisplay(app);
+          const text = `${i + 1}° ${lote}${cult ? " (" + cult + ")" : ""}`;
+          return `<span class="seq-pill">${escapeHtml(text)}</span>${i < apps.length - 1 ? '<span class="seq-arrow">→</span>' : ''}`;
+        }).join("");
+      } else {
+        seqStrip.classList.add("hidden");
+      }
+    }
+
+    function buildWhatsAppText() {
+      const lines = [];
+      const multi = apps.length > 1;
+
+      if (multi) {
+        lines.push(`*📋 ORDEN DE APLICACIÓN (${apps.length} APLICACIONES EN SECUENCIA)*`);
+        const seqSummary = apps.map((a, i) => {
+          const lt = a.lotes.trim() || `Apl. ${i + 1}`;
+          const cu = getCultivoDisplay(a);
+          return `${i + 1}° ${lt}${cu ? " (" + cu + ")" : ""}`;
+        }).join(" → ");
+        lines.push(`*Secuencia:* ${seqSummary}`);
+        lines.push("");
+      } else {
+        const ord = apps[0].orden;
+        const suffix = ord && ord !== "Única" ? ` — ${ord.toUpperCase()}` : "";
+        lines.push(`*📋 ORDEN DE APLICACIÓN CONFIRMADA${suffix}*`);
+      }
+
+      apps.forEach((app, idx) => {
+        if (multi) {
+          lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+          lines.push(`*▶ APLICACIÓN ${getOrderLabel(app, idx).toUpperCase()}*`);
+        }
+
+        const campo = app.campo.trim() || "(sin completar)";
+        const lotes = app.lotes.trim() || "(sin completar)";
+        const cultivo = getCultivoDisplay(app) || "(sin completar)";
+
+        lines.push(`*Campo:* ${campo}`);
+        lines.push(`*Lotes / Has:* ${lotes}`);
+
+        if (app.tipo === "Barbecho") {
+          lines.push(`*Tipo:* Barbecho → *Va para ${cultivo.toUpperCase()}*`);
+        } else if (app.tipo === "Cultivo nacido") {
+          lines.push(`*Tipo:* Cultivo nacido → *${cultivo.toUpperCase()}*`);
+        } else {
+          lines.push(`*Tipo:* (sin completar)`);
+        }
+
+        lines.push("");
+        const prevObj = ENJUAGUE_PREVIO.find(e => e.id === app.enjuaguePrevio);
+        const prevIcon = prevObj ? (prevObj.color === "red" ? "🔴" : prevObj.color === "amber" ? "🟡" : "🟢") : "⚪";
+        lines.push(`*⚠️ ENJUAGUE PREVIO (Entrada):*`);
+        lines.push(`${prevIcon} ${prevObj ? prevObj.label : "(sin completar)"}`);
+        if (app.compatPrevia) {
+          lines.push(`*Pasar derecho desde:* ${app.compatPrevia}`);
+        }
+
+        lines.push("");
+        lines.push(`*🧪 PRODUCTOS (por ha):*`);
+        const validProds = app.productos.filter(p => p.nombre.trim() || p.dosis.trim());
+        if (validProds.length === 0) {
+          lines.push(`• (sin productos cargados)`);
+        } else {
+          validProds.forEach(p => {
+            const n = p.nombre.trim() || "Producto";
+            const d = p.dosis.trim();
+            lines.push(d ? `• ${n} — ${d}` : `• ${n}`);
+          });
+        }
+        if (app.caldo.trim()) {
+          lines.push(`*Caldo sugerido:* ${app.caldo.trim()} L/ha`);
+        }
+        if (app.receta) {
+          lines.push(`*Receta Fitosanitaria:* ${app.receta}`);
+        }
+
+        lines.push("");
+        const postObj = ENJUAGUE_POST.find(e => e.id === app.enjuaguePost);
+        const postIcon = postObj ? (postObj.color === "red" ? "🔴" : postObj.color === "amber" ? "🟡" : "🟢") : "⚪";
+        lines.push(`*⚠️ ENJUAGUE POSTERIOR (Salida):*`);
+        lines.push(`${postIcon} ${postObj ? postObj.label : "(sin completar)"}`);
+
+        const destObj = DESTINO_CHECK.find(d => d.id === app.destinoCheck);
+        if (destObj) {
+          lines.push(`*Confirmación de destino:* ${destObj.label}`);
+        }
+        if (hasCropMismatch(app)) {
+          lines.push(`🚨 *ALERTA: El cultivo declarado arriba (${cultivo}) no coincide con la confirmación final (${app.destinoCheck}). VERIFICAR ANTES DE APLICAR.*`);
+        }
+
+        if (app.obs.trim()) {
+          lines.push(`*📝 Obs:* ${app.obs.trim()}`);
+        }
+
+        if (multi && idx < apps.length - 1) {
+          lines.push("");
+        }
+      });
+
+      return lines.join("\n");
+    }
+
+    function updatePreview() {
+      syncHeaderAndSequence();
+      document.getElementById("waPreview").textContent = buildWhatsAppText();
+    }
+
+    function renderApps() {
+      const container = document.getElementById("appsContainer");
+      const multi = apps.length > 1;
+
+      container.innerHTML = apps.map((app, idx) => {
+        const orderBadge = getOrderLabel(app, idx);
+        const mismatch = hasCropMismatch(app);
+
+        return `
+        <article class="card" data-uid="${app.uid}">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="order-tag">${escapeHtml(orderBadge)}</span>
+              <h2 class="card-heading">${multi ? `Aplicación ${idx + 1}` : "Datos de la aplicación"}</h2>
+            </div>
+            ${multi ? `
+              <div class="card-controls">
+                <button type="button" class="btn-mini" data-action="move-up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑ Subir</button>
+                <button type="button" class="btn-mini" data-action="move-down" data-idx="${idx}" ${idx === apps.length - 1 ? "disabled" : ""}>↓ Bajar</button>
+                <button type="button" class="btn-mini danger" data-action="remove-app" data-idx="${idx}">Quitar</button>
+              </div>
+            ` : ""}
+          </div>
+
+          ${!multi ? `
+          <div class="section-block">
+            <div class="section-label"><span>Orden de ejecución</span></div>
+            <p class="field-hint">Si vas a mandar varias órdenes por separado, marcá cuál hacer primero y cuál después.</p>
+            <div class="chip-group">
+              ${ORDENES_INDIVIDUALES.map(o => `
+                <button type="button" class="chip ${app.orden === o ? "selected" : ""}" data-action="set-field" data-idx="${idx}" data-field="orden" data-val="${escapeHtml(o)}">${escapeHtml(o)}</button>
+              `).join("")}
+            </div>
+          </div>
+          ` : ""}
+
+          <div class="section-block">
+            <div class="section-label"><span>1. Identificación del trabajo <span class="req-star">*</span></span></div>
+            <div class="grid-2">
+              <div>
+                <input type="text" data-input="campo" data-idx="${idx}" placeholder="Campo / Establecimiento" value="${escapeHtml(app.campo)}" />
+              </div>
+              <div>
+                <input type="text" data-input="lotes" data-idx="${idx}" placeholder="Lote(s) y has (ej: Lote 4 - 65 has)" value="${escapeHtml(app.lotes)}" />
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block" data-req="tipo-${idx}">
+            <div class="section-label"><span>2. Situación del lote <span class="req-star">*</span></span></div>
+            <div class="chip-group">
+              <button type="button" class="chip ${app.tipo === "Barbecho" ? "selected" : ""}" data-action="set-field" data-idx="${idx}" data-field="tipo" data-val="Barbecho">Barbecho</button>
+              <button type="button" class="chip ${app.tipo === "Cultivo nacido" ? "selected" : ""}" data-action="set-field" data-idx="${idx}" data-field="tipo" data-val="Cultivo nacido">Cultivo nacido</button>
+            </div>
+
+            <div class="sub-box ${app.tipo ? "" : "hidden"}" data-req="cultivo-${idx}">
+              <div class="section-label" style="font-size:13.5px;">
+                <span>${app.tipo === "Barbecho" ? "¿A qué cultivo va este lote?" : "¿Qué cultivo está implantado?"} <span class="req-star">*</span></span>
+              </div>
+              <div class="chip-group">
+                ${CULTIVOS.map(c => `
+                  <button type="button" class="chip ${app.cultivo === c ? "selected" : ""}" data-action="set-field" data-idx="${idx}" data-field="cultivo" data-val="${escapeHtml(c)}">${escapeHtml(c)}</button>
+                `).join("")}
+              </div>
+              ${app.cultivo === "Otro" ? `
+                <div style="margin-top:8px;">
+                  <input type="text" data-input="cultivoOtro" data-idx="${idx}" placeholder="Especificá qué cultivo es..." value="${escapeHtml(app.cultivoOtro)}" />
+                </div>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="section-block" data-req="enjuaguePrevio-${idx}">
+            <div class="section-label"><span>3. Enjuague PREVIO (al entrar al lote) <span class="req-star">*</span></span></div>
+            <p class="field-hint">¿Conviene lavar el tanque antes de arrancar en este lote?</p>
+            <div class="chip-stack">
+              ${ENJUAGUE_PREVIO.map(opt => `
+                <button type="button" class="chip-option ${app.enjuaguePrevio === opt.id ? "selected-" + opt.color : ""}" data-action="set-field" data-idx="${idx}" data-field="enjuaguePrevio" data-val="${opt.id}">
+                  <span class="dot dot-${opt.color}"></span>
+                  <span>${escapeHtml(opt.label)}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="sub-box" style="margin-top:10px;">
+              <div class="section-label" style="font-size:13px;"><span>¿Desde qué cultivo anterior se puede pasar derecho sin lavar?</span></div>
+              <div class="chip-group">
+                ${COMPAT_PREVIA.map(cp => `
+                  <button type="button" class="chip ${app.compatPrevia === cp ? "selected" : ""}" style="font-size:12.5px;" data-action="set-field" data-idx="${idx}" data-field="compatPrevia" data-val="${escapeHtml(cp)}">${escapeHtml(cp)}</button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block" data-req="productos-${idx}">
+            <div class="section-label"><span>4. Productos y dosis por hectárea <span class="req-star">*</span></span></div>
+            ${app.productos.map((p, pIdx) => `
+              <div class="product-row">
+                <input type="text" data-prod-field="nombre" data-idx="${idx}" data-pidx="${pIdx}" placeholder="Producto (ej: Atrazina 90%)" value="${escapeHtml(p.nombre)}" />
+                <input type="text" data-prod-field="dosis" data-idx="${idx}" data-pidx="${pIdx}" placeholder="Dosis/ha (ej: 1,5 kg)" value="${escapeHtml(p.dosis)}" />
+                <button type="button" class="btn-remove-prod" data-action="remove-prod" data-idx="${idx}" data-pidx="${pIdx}" title="Quitar producto">×</button>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-add-prod" data-action="add-prod" data-idx="${idx}">+ Agregar producto</button>
+
+            <div class="grid-2" style="margin-top:12px;">
+              <div>
+                <div class="section-label" style="font-size:13px;"><span>Caldo sugerido (L/ha) — opcional</span></div>
+                <input type="text" inputmode="decimal" data-input="caldo" data-idx="${idx}" placeholder="Ej: 60" value="${escapeHtml(app.caldo)}" />
+              </div>
+              <div>
+                <div class="section-label" style="font-size:13px;"><span>Receta Fitosanitaria</span></div>
+                <select data-input="receta" data-idx="${idx}">
+                  ${RECETA_OPCIONES.map(r => `<option value="${escapeHtml(r)}" ${app.receta === r ? "selected" : ""}>${escapeHtml(r)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block" data-req="enjuaguePost-${idx}">
+            <div class="section-label"><span>5. Enjuague POSTERIOR (al salir) y cierre <span class="req-star">*</span></span></div>
+            <p class="field-hint">Después de aplicar estos productos, ¿conviene lavar el tanque antes de seguir?</p>
+            <div class="chip-stack">
+              ${ENJUAGUE_POST.map(opt => `
+                <button type="button" class="chip-option ${app.enjuaguePost === opt.id ? "selected-" + opt.color : ""}" data-action="set-field" data-idx="${idx}" data-field="enjuaguePost" data-val="${opt.id}">
+                  <span class="dot dot-${opt.color}"></span>
+                  <span>${escapeHtml(opt.label)}</span>
+                </button>
+              `).join("")}
+            </div>
+
+            <div class="sub-box" style="margin-top:10px;" data-req="destinoCheck-${idx}">
+              <div class="section-label" style="font-size:13.5px;"><span>Doble chequeo: ¿Este lote va sembrado a Maíz u otro cultivo? <span class="req-star">*</span></span></div>
+              <div class="chip-group">
+                ${DESTINO_CHECK.map(d => `
+                  <button type="button" class="chip ${app.destinoCheck === d.id ? "selected" : ""}" data-action="set-field" data-idx="${idx}" data-field="destinoCheck" data-val="${d.id}">${escapeHtml(d.label)}</button>
+                `).join("")}
+              </div>
+              <div class="alert-box danger ${mismatch ? "" : "hidden"}">
+                <span>⚠️</span>
+                <span>Atención: Arriba indicaste <b>${escapeHtml(getCultivoDisplay(app))}</b>, pero acá marcaste <b>${escapeHtml(app.destinoCheck)}</b>. Revisalo para evitar errores de aplicación o residuo en el tanque.</span>
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <div class="section-label" style="font-size:13px;"><span>Observaciones (lote vecino sensible, viento, tranquera, horario)</span></div>
+              <textarea data-input="obs" data-idx="${idx}" placeholder="Ej: Lote lindero norte con soja nacida, entrar con viento sur.">${escapeHtml(app.obs)}</textarea>
+            </div>
+          </div>
+        </article>
+        `;
+      }).join("");
+
+      updatePreview();
+    }
+
+    document.getElementById("appsContainer").addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (!action) return;
+      const idx = Number(btn.dataset.idx);
+
+      if (action === "set-field") {
+        const field = btn.dataset.field;
+        const val = btn.dataset.val;
+        apps[idx][field] = val;
+
+        // Autoseleccionar compatibilidad sensata si eligen lavar sí o sí
+        if (field === "enjuaguePrevio" && val === "lavar" && !apps[idx].compatPrevia) {
+          apps[idx].compatPrevia = "De ninguno, lavar siempre";
+        }
+        renderApps();
+      } else if (action === "add-prod") {
+        apps[idx].productos.push({ nombre: "", dosis: "" });
+        renderApps();
+      } else if (action === "remove-prod") {
+        const pidx = Number(btn.dataset.pidx);
+        if (apps[idx].productos.length > 1) {
+          apps[idx].productos.splice(pidx, 1);
+        } else {
+          apps[idx].productos[0] = { nombre: "", dosis: "" };
+        }
+        renderApps();
+      } else if (action === "move-up" && idx > 0) {
+        [apps[idx - 1], apps[idx]] = [apps[idx], apps[idx - 1]];
+        renderApps();
+      } else if (action === "move-down" && idx < apps.length - 1) {
+        [apps[idx + 1], apps[idx]] = [apps[idx], apps[idx + 1]];
+        renderApps();
+      } else if (action === "remove-app" && apps.length > 1) {
+        apps.splice(idx, 1);
+        renderApps();
+      }
+    });
+
+    document.getElementById("appsContainer").addEventListener("input", (e) => {
+      const el = e.target;
+      const idx = Number(el.dataset.idx);
+      if (Number.isNaN(idx)) return;
+
+      if (el.dataset.input) {
+        apps[idx][el.dataset.input] = el.value;
+        el.classList.remove("error-highlight");
+        updatePreview();
+      } else if (el.dataset.prodField) {
+        const pidx = Number(el.dataset.pidx);
+        apps[idx].productos[pidx][el.dataset.prodField] = el.value;
+        updatePreview();
+      }
+    });
+
+    document.getElementById("appsContainer").addEventListener("change", (e) => {
+      const el = e.target;
+      if (el.dataset.input === "receta") {
+        apps[Number(el.dataset.idx)].receta = el.value;
+        updatePreview();
+      }
+    });
+
+    document.getElementById("btnAddApp").addEventListener("click", () => {
+      const lastCampo = apps[apps.length - 1]?.campo || "";
+      apps.push(createApp("", lastCampo));
+      renderApps();
+      const cards = document.querySelectorAll(".card");
+      const last = cards[cards.length - 1];
+      if (last) last.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("btnCopy").addEventListener("click", async () => {
+      const text = buildWhatsAppText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Texto copiado. Podés pegarlo en WhatsApp.");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("Texto copiado.");
+      }
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      const prevOrden = apps.length === 1 ? apps[0].orden : "";
+      const prevCampo = apps[0]?.campo || "";
+      let nextOrden = "Única";
+      if (prevOrden === "1° Primero") nextOrden = "2° Segunda";
+      else if (prevOrden === "2° Segunda") nextOrden = "3° Tercera";
+      else if (prevOrden === "3° Tercera") nextOrden = "4° Cuarta";
+
+      const msg = nextOrden !== "Única"
+        ? `¿Limpiar el formulario y dejar lista la orden como "${nextOrden}" manteniendo el campo "${prevCampo || "(vacío)"}"?`
+        : "¿Limpiar todos los campos para cargar una nueva orden?";
+
+      if (!confirm(msg)) return;
+      apps = [createApp(nextOrden, nextOrden !== "Única" ? prevCampo : "")];
+      renderApps();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast(nextOrden !== "Única" ? `Lista para cargar: ${nextOrden}` : "Formulario limpio.");
+    });
+
+    function validateAll() {
+      document.querySelectorAll(".error-highlight").forEach(el => el.classList.remove("error-highlight"));
+
+      for (let i = 0; i < apps.length; i++) {
+        const app = apps[i];
+        const prefix = apps.length > 1 ? `Aplicación ${i + 1}: ` : "";
+
+        if (!app.campo.trim()) {
+          const el = document.querySelector(`[data-input="campo"][data-idx="${i}"]`);
+          focusErr(el, `${prefix}Completá el Campo / Establecimiento.`);
+          return false;
+        }
+        if (!app.lotes.trim()) {
+          const el = document.querySelector(`[data-input="lotes"][data-idx="${i}"]`);
+          focusErr(el, `${prefix}Completá el Lote y superficie.`);
+          return false;
+        }
+        if (!app.tipo) {
+          const el = document.querySelector(`[data-req="tipo-${i}"]`);
+          focusErr(el, `${prefix}Elegí si es Barbecho o Cultivo nacido.`);
+          return false;
+        }
+        if (!app.cultivo) {
+          const el = document.querySelector(`[data-req="cultivo-${i}"]`);
+          focusErr(el, `${prefix}Elegí el cultivo del lote.`);
+          return false;
+        }
+        if (!app.enjuaguePrevio) {
+          const el = document.querySelector(`[data-req="enjuaguePrevio-${i}"]`);
+          focusErr(el, `${prefix}Indicá el enjuague PREVIO al entrar.`);
+          return false;
+        }
+        const hasProd = app.productos.some(p => p.nombre.trim());
+        if (!hasProd) {
+          const el = document.querySelector(`[data-prod-field="nombre"][data-idx="${i}"][data-pidx="0"]`);
+          focusErr(el, `${prefix}Cargá al menos un producto.`);
+          return false;
+        }
+        if (!app.enjuaguePost) {
+          const el = document.querySelector(`[data-req="enjuaguePost-${i}"]`);
+          focusErr(el, `${prefix}Indicá el enjuague POSTERIOR al salir.`);
+          return false;
+        }
+        if (!app.destinoCheck) {
+          const el = document.querySelector(`[data-req="destinoCheck-${i}"]`);
+          focusErr(el, `${prefix}Completá el doble chequeo de destino.`);
+          return false;
+        }
+        if (hasCropMismatch(app)) {
+          const ok = confirm(
+            `${prefix}Hay una diferencia entre el cultivo declarado arriba (${getCultivoDisplay(app)}) y la confirmación final (${app.destinoCheck}).\n\n¿Seguro que querés enviarla así? Tocá Cancelar para corregirla.`
+          );
+          if (!ok) {
+            const el = document.querySelector(`[data-req="destinoCheck-${i}"]`);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function focusErr(el, msg) {
+      showToast(msg);
+      if (el) {
+        el.classList.add("error-highlight");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (typeof el.focus === "function") el.focus();
+      }
+    }
+
+    function getTargetPhone() {
+      if (FIXED_PHONE) return FIXED_PHONE;
+      const manual = document.getElementById("manualPhone").value.replace(/\D/g, "");
+      return manual;
+    }
+
+    document.getElementById("btnSendWa").addEventListener("click", () => {
+      if (!validateAll()) return;
+
+      const phone = getTargetPhone();
+      const text = buildWhatsAppText();
+      const encoded = encodeURIComponent(text);
+
+      if (!phone) {
+        const banner = document.getElementById("configBanner");
+        banner.classList.remove("hidden");
+        const input = document.getElementById("manualPhone");
+        focusErr(input, "Ingresá tu número de WhatsApp arriba para probar el envío.");
+        return;
+      }
+
+      const url = `https://wa.me/${phone}?text=${encoded}`;
+      window.location.href = url;
+    });
+
+    // Inicialización
+    if (FIXED_PHONE) {
+      document.getElementById("configBanner").classList.add("hidden");
+    }
+    renderApps();
+  </script>
+</body>
+</html>
